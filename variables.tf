@@ -7,6 +7,9 @@ Required:
     - transit_gateway_connect_peer_arn
 Optional:
     - link_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -14,6 +17,10 @@ EOT
     global_network_id                = string
     transit_gateway_connect_peer_arn = string
     link_id                          = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

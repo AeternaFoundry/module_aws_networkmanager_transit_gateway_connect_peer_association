@@ -5,5 +5,13 @@ resource "aws_networkmanager_transit_gateway_connect_peer_association" "networkm
   global_network_id                = each.value.global_network_id
   transit_gateway_connect_peer_arn = each.value.transit_gateway_connect_peer_arn
   link_id                          = each.value.link_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
